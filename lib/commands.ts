@@ -272,7 +272,7 @@ export const commands = {
       'Closing connections...',
       '',
       '✨ Thanks for visiting!',
-      '🌐 For more info visit : abhinayambati.codes'
+      '🌐 For more info visit : abhinayambati.codes',
       '📬 Stay in touch: github.com/AbhinayAmbati',
       '',
     ],
