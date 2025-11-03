@@ -1,36 +1,270 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Abhinay CLI - Interactive Developer Portfolio
 
-## Getting Started
+A fully interactive, terminal-style portfolio that lets visitors "run" your portfolio like a real command-line interface. Instead of traditional scrolling, users execute commands to explore projects, skills, and experience.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🎯 Core Functionality
+- **Boot-Up Animation**: Authentic terminal initialization sequence
+- **Interactive Command System**: Execute commands to navigate the portfolio
+- **Real-time API Integration**: Fetches live data from backend APIs
+- **Command History**: Use arrow keys to navigate previous commands
+- **Auto-complete Ready**: Tab completion foundation in place
+- **Clear & Exit**: Full terminal control with clear screen and exit commands
+
+### 🛠️ Available Commands
+
+#### Essential Commands
+- `help` - Display all available commands
+- `whoami` - Show information about Abhinay
+- `clear` - Clear the terminal screen
+- `exit` - Exit the terminal (with animation)
+
+#### Portfolio Commands
+- `npm get projects` - List all projects
+- `npm view project <name>` - View specific project details
+- `npm get skills` - Display skills grouped by category
+- `certifications` - Show all certifications
+
+#### Git-Style Commands
+- `git log --me` - Display timeline and experience
+- `git clone abhinay` - Show GitHub contribution stats
+
+#### System Commands
+- `deploy resume.pdf` - Download resume
+- `system contact --open` - Display contact information
+
+#### 🎨 Easter Eggs
+- `sudo hire_abhinay` - Unlock special hiring mode
+- `ls hidden/` - Discover secret projects
+- `code open <project>` - Simulated IDE integration
+
+### 🎨 Design Features
+- **Hacker-Minimal Aesthetic**: Dark terminal with neon green text
+- **Responsive Design**: Works seamlessly on desktop and mobile
+- **Smooth Animations**: Fade-in effects and typing animations
+- **Custom Scrollbar**: Terminal-styled scrollbar
+- **Blinking Cursor**: Authentic terminal cursor animation
+- **macOS-Style Window**: Terminal header with traffic light buttons
+
+## 🏗️ Tech Stack
+
+- **Framework**: Next.js 16 (React 19)
+- **Language**: TypeScript
+- **Styling**: Custom CSS (Terminal-themed)
+- **API Integration**: Fetch API with error handling
+- **Font**: Courier New / Consolas (Monospace)
+
+## 📁 Project Structure
+
+```
+frontend/
+├── app/
+│   ├── globals.css          # Terminal styling
+│   ├── layout.tsx           # Root layout with metadata
+│   └── page.tsx             # Main page component
+├── components/
+│   └── Terminal.tsx         # Core terminal component
+├── lib/
+│   ├── api.ts              # API utility functions
+│   └── commands.ts         # Command handlers
+├── types/
+│   └── index.ts            # TypeScript interfaces
+└── public/                 # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+1. Navigate to the frontend directory:
+```bash
+cd frontend
+```
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies:
+```bash
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the development server:
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Open your browser and visit:
+```
+http://localhost:3000
+```
 
-## Deploy on Vercel
+### Build for Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔌 API Integration
+
+The portfolio fetches data from these endpoints:
+
+- **Projects**: `https://abhinayambatiservice.onrender.com/api/projects`
+- **Skills**: `https://abhinayambatiservice.onrender.com/api/skills`
+- **Certifications**: `https://abhinayambatiservice.onrender.com/api/certifications`
+
+### Expected API Response Formats
+
+#### Projects
+```json
+[
+  {
+    "id": "1",
+    "name": "Project Name",
+    "description": "Project description",
+    "technologies": ["React", "Node.js"],
+    "githubUrl": "https://github.com/...",
+    "liveUrl": "https://...",
+    "stars": 100
+  }
+]
+```
+
+#### Skills
+```json
+[
+  {
+    "id": "1",
+    "name": "JavaScript",
+    "category": "Programming Languages",
+    "proficiency": "Expert"
+  }
+]
+```
+
+#### Certifications
+```json
+[
+  {
+    "id": "1",
+    "name": "Certification Name",
+    "issuer": "Issuer Name",
+    "date": "2024",
+    "credentialUrl": "https://..."
+  }
+]
+```
+
+## 🎮 Usage Guide
+
+### Basic Navigation
+1. Type `help` to see all available commands
+2. Use `arrow up/down` to navigate command history
+3. Press `Ctrl+L` to clear the screen
+4. Type commands exactly as shown (case-sensitive)
+
+### Exploring Projects
+```bash
+# List all projects
+npm get projects
+
+# View specific project
+npm view project <project-name>
+
+# Example:
+npm view project yatra-elevators
+```
+
+### Viewing Skills
+```bash
+npm get skills
+```
+
+### Accessing Contact Info
+```bash
+system contact --open
+```
+
+## 🎨 Customization
+
+### Changing Colors
+Edit `frontend/app/globals.css`:
+
+```css
+:root {
+  --terminal-bg: #0a0a0a;      /* Background */
+  --terminal-fg: #00ff41;      /* Text color */
+  --terminal-prompt: #00d4ff;  /* Prompt color */
+  --terminal-error: #ff4444;   /* Error color */
+  --terminal-system: #ffaa00;  /* System messages */
+}
+```
+
+### Adding New Commands
+1. Open `frontend/lib/commands.ts`
+2. Add your command to the `commands` object:
+
+```typescript
+'your-command': (): CommandResult => ({
+  output: [
+    '',
+    'Your command output here',
+    '',
+  ],
+}),
+```
+
+3. Update the help command to include your new command
+
+### Modifying Personal Information
+Edit the `whoami` command in `frontend/lib/commands.ts` to update your personal info.
+
+## 🌟 Future Enhancements
+
+Potential features to add:
+- [ ] AI Chat Integration (OpenAI API)
+- [ ] Keyboard sound effects
+- [ ] Tab completion for commands
+- [ ] Theme switcher (green/blue/amber)
+- [ ] Command aliases
+- [ ] Session persistence
+- [ ] Download resume functionality
+- [ ] Analytics tracking
+- [ ] PWA support
+- [ ] Offline mode
+
+## 📱 Mobile Support
+
+The terminal is fully responsive:
+- Touch-friendly input
+- Optimized font sizes
+- Full-screen mode on mobile
+- Virtual keyboard support
+
+## 🐛 Known Issues
+
+- API calls may be slow on first load (render.com cold start)
+- Command history persists only during session
+- No autocomplete yet (foundation is in place)
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 🤝 Contributing
+
+Feel free to fork this project and customize it for your own portfolio!
+
+## 📧 Contact
+
+- **GitHub**: [github.com/abhinayambati](https://github.com/abhinayambati)
+- **LinkedIn**: [linkedin.com/in/abhinayambati](https://linkedin.com/in/abhinayambati)
+
+---
+
+**Made with ❤️ and lots of ☕ by Abhinay Ambati**
+
+*"Code is poetry, bugs are just plot twists."*
