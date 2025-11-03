@@ -272,11 +272,8 @@ export const commands = {
       'Closing connections...',
       '',
       '✨ Thanks for visiting!',
-      '📬 Stay in touch: github.com/abhinayambati',
-      '',
-      '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
-      '  See you soon! Type any command to restart.',
-      '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+      '🌐 For more info visit : abhinayambati.codes'
+      '📬 Stay in touch: github.com/AbhinayAmbati',
       '',
     ],
   }),
