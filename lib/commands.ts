@@ -10,7 +10,7 @@ export const commands = {
       '  help                         Show this help message',
       '  whoami                       Display information about Abhinay',
       '  sudo get projects            List all projects',
-      '  sudo view project <name>     View specific project details',
+      '  sudo get <project-name>      View specific project details',
       '  sudo code <project-name>     View project repository',
       '  sudo open <project-name>     Open project live demo',
       '  sudo get skills              List all skills',
@@ -296,9 +296,9 @@ export const getCommandHandler = (input: string): (() => Promise<CommandResult> 
   
   console.log('No exact match found for:', trimmedInput);
   
-  // Handle "sudo view project <name>"
-  if (trimmedInput.startsWith('sudo view project ')) {
-    const projectName = trimmedInput.substring('sudo view project '.length).trim();
+  // Handle "sudo get <project-name>"
+  if (trimmedInput.startsWith('sudo get ')) {
+    const projectName = trimmedInput.substring('sudo get '.length).trim();
     
     if (!projectName) {
       return () => ({
