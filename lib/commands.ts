@@ -7,18 +7,20 @@ export const commands = {
       '',
       '📋 Available Commands:',
       '',
-      '  help                       Show this help message',
-      '  whoami                     Display information about Abhinay',
-      '  sudo get projects          List all projects',
-      '  sudo view project <name>   View specific project details',
-      '  sudo get skills            List all skills',
-      '  sudo get certifications    Show certifications',
-      '  sudo get resume            Download resume',
-      '  system contact --open      Show contact information',
-      '  sudo hire_abhinay       ???',
-      '  code open <project>     ???',
-      '  clear                      Clear terminal screen',
-      '  exit                       Exit the terminal',
+      '  help                         Show this help message',
+      '  whoami                       Display information about Abhinay',
+      '  sudo get projects            List all projects',
+      '  sudo view project <name>     View specific project details',
+      '  sudo code <project-name>     View project repository',
+      '  sudo open <project-name>     Open project live demo',
+      '  sudo get skills              List all skills',
+      '  sudo get certifications      Show certifications',
+      '  sudo get resume              Download resume',
+      '  open resume                  Open resume in new tab',
+      '  sudo contact                 Show contact information',
+      '  sudo hire_abhinay            Hire Abhinay Ambati',
+      '  clear                        Clear terminal screen',
+      '  exit                         Exit the terminal',
       '',
     ],
   }),
@@ -128,7 +130,7 @@ export const commands = {
     return { output };
   },
 
-  "npm get certifications": async (): Promise<CommandResult> => {
+  "sudo get certifications": async (): Promise<CommandResult> => {
     const certs = await api.getCertifications();
     
     if (certs.length === 0) {
@@ -196,7 +198,7 @@ export const commands = {
     };
   },
 
-  'system contact --open': (): CommandResult => ({
+  'sudo contact': (): CommandResult => ({
     output: [
       '',
       '📬 Contact Information:',
@@ -252,7 +254,7 @@ export const commands = {
       '    impactful software.',
       '',
       '💼 Ready for immediate start!',
-      '📧 Contact: Use "system contact --open"',
+      '📧 Contact: Use "sudo contact" command',
       '',
     ],
   }),
@@ -382,9 +384,9 @@ export const getCommandHandler = (input: string): (() => Promise<CommandResult> 
     };
   }
   
-  // Handle "code open <project>"
-  if (trimmedInput.startsWith('code open ')) {
-    const projectName = trimmedInput.substring('code open '.length).trim();
+  // Handle "sudo open <project-name>"
+  if (trimmedInput.startsWith('sudo open ')) {
+    const projectName = trimmedInput.substring('sudo open '.length).trim();
     
     if (!projectName) {
       return () => ({
@@ -392,8 +394,88 @@ export const getCommandHandler = (input: string): (() => Promise<CommandResult> 
           '',
           '❌ Error: Please specify a project name',
           '',
-          '💡 Usage: code open <project>',
-          '💡 Example: code open portfolio',
+          '💡 Usage: sudo open <project-name>',
+          '💡 Example: sudo open portfolio',
+          '',
+        ],
+      });
+    }
+    
+    return async () => {
+      try {
+        const projects = await api.getProjects();
+        const project = projects.find(p => 
+          p.title.toLowerCase().includes(projectName.toLowerCase()) ||
+          p.slug?.toLowerCase().includes(projectName.toLowerCase())
+        );
+        
+        if (!project) {
+          return {
+            output: [
+              '',
+              `❌ Project "${projectName}" not found`,
+              '',
+              '💡 Use "sudo get projects" to see all available projects',
+              '',
+            ],
+          };
+        }
+        
+        if (project.demoUrl) {
+          // Open the live demo in a new tab
+          window.open(project.demoUrl, '_blank');
+          
+          return {
+            output: [
+              '',
+              `🚀 Opening live demo for "${project.title}"...`,
+              '',
+              `🌐 URL: ${project.demoUrl}`,
+              '',
+              '✅ Project opened in new tab!',
+              '',
+            ],
+          };
+        } else {
+          return {
+            output: [
+              '',
+              `📦 ${project.title}`,
+              '',
+              '❌ Sorry, there is no live demo available for this project.',
+              '',
+              ...(project.sourceCodeUrl 
+                ? ['💡 You can view the source code instead:', `   ${project.sourceCodeUrl}`, ''] 
+                : ['💡 Use "sudo view project <name>" to see project details', '']),
+            ],
+          };
+        }
+      } catch (error) {
+        return {
+          output: [
+            '',
+            '❌ Error fetching project information',
+            '',
+            `   ${error instanceof Error ? error.message : 'Unknown error'}`,
+            '',
+          ],
+        };
+      }
+    };
+  }
+  
+  // Handle "sudo code <project>"
+  if (trimmedInput.startsWith('sudo code ')) {
+    const projectName = trimmedInput.substring('sudo code '.length).trim();
+    
+    if (!projectName) {
+      return () => ({
+        output: [
+          '',
+          '❌ Error: Please specify a project name',
+          '',
+          '💡 Usage: sudo code <project>',
+          '💡 Example: sudo code portfolio',
           '',
         ],
       });
