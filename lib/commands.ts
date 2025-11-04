@@ -87,7 +87,7 @@ export const commands = {
 
     output.push(`Total Projects: ${projects.length}`);
     output.push('');
-    output.push('💡 Tip: Use "sudo view project <name>" for details');
+    output.push('💡 Tip: Use "sudo get <project-name>" for details');
     output.push('');
 
     return { output };
